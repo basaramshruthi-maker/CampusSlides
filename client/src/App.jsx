@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import "./App.css";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 function App() {useEffect(() => {
-  fetch("http://localhost:5001/")
+ fetch(API_BASE_URL + "/")
     .then((response) => response.text())
     .then((data) => console.log(data))
     .catch((error) => console.error("Backend error:", error));
@@ -34,7 +36,7 @@ async function generateSampleSlides(event) {
 
   try {
     const response = await fetch(
-      "http://localhost:5001/api/generate-content",
+     API_BASE_URL + "/api/generate-content",
       {
         method: "POST",
         headers: {
@@ -380,7 +382,7 @@ async function generateSampleSlides(event) {
       setApproved(true);
 
       const response = await fetch(
-        "http://localhost:5001/api/generate-ppt",
+        API_BASE_URL + "/api/generate-ppt",
         {
           method: "POST",
           headers: {

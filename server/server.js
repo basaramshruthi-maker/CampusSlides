@@ -75,7 +75,7 @@ console.log("Generated PPT saved at:", filePath);
   }
 });
 
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, () => {
   console.log(`CampusSlides server running on port ${PORT}`);
